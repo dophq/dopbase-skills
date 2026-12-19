@@ -2,7 +2,7 @@
 
 All notable changes to the Dopbase skills are listed here. Versions follow the `version` in `.claude-plugin/plugin.json`.
 
-## 0.1.0 - Unreleased
+## 0.1.0 - 2026-12-19
 
 ### Added
 
