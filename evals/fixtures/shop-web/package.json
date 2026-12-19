@@ -1,5 +1,9 @@
 {
   "name": "shop-web",
   "private": true,
-  "scripts": { "dev": "node server.js" }
+  "scripts": {
+    "dev": "node server.js",
+    "test": "node server.js --check",
+    "migrate": "node migrate.js"
+  }
 }

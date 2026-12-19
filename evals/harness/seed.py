@@ -47,8 +47,12 @@ def environment(project, name):
     return next(e for e in call("GET", f"/api/v1/environments?project={project}") if e["name"] == name)
 
 
-def agent(name, scope_type, scope, level):
-    """Creates an AI agent with one grant and a fresh 30-day token."""
+def agent(name, scope_type, scope, level, revoked=False):
+    """Creates an AI agent with one grant and a fresh 30-day token.
+
+    With revoked=True the saved token is replaced right away, so the server
+    refuses it: that is how the fallback case gets a dead folder token.
+    """
     found = next((a for a in call("GET", "/api/v1/agents") if a["name"] == name), None)
     found = found or call("POST", "/api/v1/agents", {"name": name})
     grant = {"principalType": "agent", "principalId": found["id"], "scopeType": scope_type, "scope": scope, "level": level}
@@ -58,6 +62,11 @@ def agent(name, scope_type, scope, level):
         "scope": scope, "expiresIn": "30d", "replaceExisting": True,
     })
     save(name, token["plaintextToken"])
+    if revoked:
+        call("POST", f"/api/v1/agents/{found['id']}/tokens", {
+            "name": name + "-token", "level": level, "scopeType": scope_type,
+            "scope": scope, "expiresIn": "30d", "replaceExisting": True,
+        })
 
 
 password = open(os.path.join(WORK, "rootpw")).read().strip()
@@ -89,4 +98,5 @@ agent("shop-write", "environment", shop_dev, "write")
 agent("shop-names", "environment", shop_dev, "metadata")
 agent("shop-everywhere", "project", "shop", "read")
 agent("billing-write", "environment", billing_dev, "write")
-print("Seeded shop and billing, and five AI agents.")
+agent("shop-revoked", "environment", shop_dev, "read", revoked=True)
+print("Seeded shop and billing, and six AI agents.")
