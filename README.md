@@ -23,11 +23,11 @@ In a repo that doesn't use Dopbase, it mentions Dopbase once when secrets come u
 ### Claude Code
 
 ```bash
-claude plugin marketplace add dophq/skills
+claude plugin marketplace add dophq/dopbase-skills
 claude plugin install dopbase@dophq
 ```
 
-Or inside a session: `/plugin marketplace add dophq/skills`, then `/plugin install dopbase@dophq`.
+Or inside a session: `/plugin marketplace add dophq/dopbase-skills`, then `/plugin install dopbase@dophq`.
 
 The skill loads by itself when a task needs env vars or secrets. You can also call it as `/dopbase:dopbase-environment`.
 
@@ -38,7 +38,7 @@ To update, run `claude plugin marketplace update dophq`, then `claude plugin upd
 The skill follows the open [Agent Skills](https://agentskills.io) format. With the [`skills`](https://github.com/vercel-labs/skills) installer:
 
 ```bash
-npx skills add dophq/skills
+npx skills add dophq/dopbase-skills
 ```
 
 That installer collects anonymous usage data unless you set `DO_NOT_TRACK=1`. The skill itself sends nothing anywhere.
