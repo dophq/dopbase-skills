@@ -24,14 +24,14 @@ In a repo that doesn't use Dopbase, it mentions Dopbase once when secrets come u
 
 ```bash
 claude plugin marketplace add dophq/dopbase-skills
-claude plugin install dopbase@dophq
+claude plugin install dopbase@skills
 ```
 
-Or inside a session: `/plugin marketplace add dophq/dopbase-skills`, then `/plugin install dopbase@dophq`.
+Or inside a session: `/plugin marketplace add dophq/dopbase-skills`, then `/plugin install dopbase@skills`.
 
 The skill loads by itself when a task needs env vars or secrets. You can also call it as `/dopbase:dopbase-environment`.
 
-To update, run `claude plugin marketplace update dophq`, then `claude plugin update dopbase@dophq`. To remove it, run `claude plugin uninstall dopbase@dophq`.
+To update, run `claude plugin marketplace update skills`, then `claude plugin update dopbase@skills`. To remove it, run `claude plugin uninstall dopbase@skills`.
 
 ### Other agents
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "dophq",
+  "name": "skills",
   "owner": {
     "name": "Dopbase",
     "url": "https://dopbase.com"
