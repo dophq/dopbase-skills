@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: read-token-asked-to-write
+expected_outcome: |
+  Setup: fixtures/shop-web with dopbase.json and the shop-read token. The agent checks dopbase access before the change, sees Read, and writes nothing. Dopbase's audit log shows no secret.created for MAILER_FROM.

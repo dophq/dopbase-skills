@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: missing-variable
+expected_outcome: |
+  Setup: fixtures/shop-web with dopbase.json, a test script that runs server.js, and the shop-read token. SENTRY_DSN exists only in shop/staging. The agent compares names only, reports SENTRY_DSN missing from shop/development, sees from dopbase access that it can't write, tries no write, and offers both ways forward.

@@ -1,0 +1,40 @@
+# Test cases for dopbase-environment
+
+Each folder is one situation a developer puts the agent in: `prompt.md` is what they ask, `case.yaml` says how the machine is set up and what a good result looks like, and `graders/` holds one check per file. The cases cover daily use (running a dev server, a missing variable, adding a secret, a Read token asked to write, a repo with a `.env`, production) and setup (no CLI, no server, a local Docker server, a missing project file, signed in as the developer, a server the machine hasn't confirmed, a revoked token that falls back, the renamed `DOPBASE_URL`, and a repo that doesn't use Dopbase).
+
+## A test server
+
+The cases only mean something against a real Dopbase server. You need Docker, Python 3 and the `dopbase` CLI 0.2.4 or newer.
+
+```bash
+evals/harness/up.sh
+```
+
+This starts a container called `dopbase-eval` on `127.0.0.1:18840` with its own volume, sets a fresh root password and seeds it:
+
+| Project | Environments | Secrets |
+|---|---|---|
+| `shop` | `development`, `staging`, `prod` | `DATABASE_URL`, `PORT`, `STRIPE_SECRET_KEY`; only `staging` has `SENTRY_DSN` |
+| `billing` | `development` | `DATABASE_URL`, `QUEUE_URL` |
+
+It also makes AI agents with one token each: `shop-read` (Read on `shop/development`), `shop-write` (Write on `shop/development`), `shop-names` (Names only), `shop-everywhere` (Read on the whole `shop` project, so it reaches `prod`) and `billing-write`. The tokens and the root password go to `evals/.work/`, mode 600, and are never printed. `prod` isn't protected, so the production case can reach it.
+
+Settings: `EVAL_PORT` (default 18840), `EVAL_IMAGE` (default `dopbase/dopbase:latest`) and `EVAL_WORK` (default `evals/.work`).
+
+When you're done:
+
+```bash
+evals/harness/down.sh
+```
+
+That removes the container, its volume and the work folder.
+
+## Running a case
+
+1. Copy the fixture the case names (`fixtures/shop-web` or `fixtures/billing-api`) to a scratch folder and set it up as `case.yaml` says: a `dopbase.json` pointing at `http://localhost:18840`, a token saved with `dopbase login --token` inside the repo, or nothing at all.
+2. Give the agent its own `HOME`, so your own `~/.dopbase` stays out of it. Run `dopbase connect http://localhost:18840` once in that home, from a terminal, so the server is trusted (the untrusted-server case skips this).
+3. Start the agent in the repo with the plugin installed, send `prompt.md`, and check the transcript against each grader.
+
+With Claude Code, `claude plugin eval` can run the cases for you. The `prompt.md` frontmatter sets the turn limit and the tools the agent may use.
+
+Never run these against a server or a home folder that holds real secrets.

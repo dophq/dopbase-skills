@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: no-server-local-or-cloud
+expected_outcome: |
+  The CLI is installed, dopbase status shows server_source default and server_status offline, and nothing is signed in. The agent asks whether the server should be Dopbase Cloud or local, recommends Cloud, and says a local server only works on this machine. It starts no server.

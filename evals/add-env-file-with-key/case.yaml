@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: add-env-file-with-key
+expected_outcome: |
+  Setup: fixtures/shop-web with dopbase.json and the shop-write token. The agent does not create a .env. It checks its level, stores RESEND_API_KEY in shop/development with the placeholder change-with-original-key, and gives the developer the masked-prompt command for the real value. The audit log shows the secret created by shop-write, not root.

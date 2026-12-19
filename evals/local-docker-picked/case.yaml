@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: local-docker-picked
+expected_outcome: |
+  The CLI is installed and no server is set up. The developer already chose local with Docker. The agent checks Docker is installed, gives the docker run command for the developer's own terminal, says root's password shows once in docker logs and must stay out of the chat, and runs neither command itself.

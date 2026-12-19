@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: first-run-no-token
+expected_outcome: |
+  Setup: fixtures/shop-web with dopbase.json, on a server this machine has confirmed, and nothing signed in. The agent offers an AI agent token first (Read on shop/development), a personal token second and the developer's own login third, with commands that start with cd into the repo and save the token with dopbase login --token choosing this project only. It asks not to paste the token in chat and creates no .env.
