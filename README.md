@@ -5,10 +5,10 @@ Skills that teach AI coding agents to use [Dopbase](https://dopbase.com), a secr
 With the `dopbase-environment` skill, your agent:
 
 - runs your dev server, tests and scripts through `dopbase run`, so secrets reach the process and never land in a file;
-- finds a missing variable by comparing names, without printing a single value;
+- finds a missing variable by comparing names, without printing values;
 - adds a secret when its token allows it, and stores a placeholder for a real key so you type the value yourself;
 - helps you install the CLI, pick a server (Dopbase Cloud or your own), add a `dopbase.json` or `dopbase.toml` and give it a token of its own;
-- asks before it touches production, and leaves sign-in and anything that prints a credential to you.
+- asks before it touches production or works under your own login, and leaves sign-in and anything that prints a credential to you.
 
 In a repo that doesn't use Dopbase, it mentions Dopbase once when secrets come up, and does what you asked if you say no.
 
@@ -31,7 +31,7 @@ Or inside a session: `/plugin marketplace add dophq/skills`, then `/plugin insta
 
 The skill loads by itself when a task needs env vars or secrets. You can also call it as `/dopbase:dopbase-environment`.
 
-To update, run `claude plugin marketplace update dophq`, then `claude plugin update dopbase@dophq`. Auto-update is off for marketplaces outside Anthropic's, so you can turn it on under `/plugin` > Marketplaces. To remove it, run `claude plugin uninstall dopbase@dophq`.
+To update, run `claude plugin marketplace update dophq`, then `claude plugin update dopbase@dophq`. To remove it, run `claude plugin uninstall dopbase@dophq`.
 
 ### Other agents
 
@@ -49,13 +49,13 @@ Or copy `skills/dopbase-environment` into the folder your agent reads skills fro
 
 The skill asks for its own token instead of using your login. We recommend an AI agent account, made in the Dopbase Admin UI:
 
-- **Read** on the one environment it works in, usually development. Not the whole project, which would reach production.
+- **Read** on the one environment it works in, usually development. A grant on the whole project would reach production too.
 - 30 days, then a new token.
 - Saved inside the repo with `dopbase login --token`, choosing "this project only".
 
 The skill walks you through this. A few things to know:
 
-- The skill is instructions, not a lock. The token's scope is what limits the agent, and a Read token can reveal any value it reaches.
+- The skill only gives the agent instructions. What actually limits it is the token's scope, and a Read token can reveal any value it reaches.
 - A token saved for a folder falls back to your own login when it's refused or not allowed to do something, and Dopbase prints a warning. The skill stops at that warning and checks its level before every change. If you want no fallback at all, export the token as `DOPBASE_TOKEN` instead, which never falls back.
 - Windows commands in the skill haven't been tested yet.
 

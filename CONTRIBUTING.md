@@ -5,7 +5,7 @@ Thanks for helping. A change to a skill changes what agents do on machines with 
 ## Making a change
 
 1. Edit the skill under `skills/`. Keep `SKILL.md` short and put detail in `references/`. Frontmatter stays within the [Agent Skills spec](https://agentskills.io/specification): `name`, `description`, `license`, `compatibility`, `metadata`.
-2. Check the commands against the Dopbase CLI's `--help` and the [docs](https://docs.dopbase.com). The skill should never promise behaviour the CLI doesn't have.
+2. Check the commands against the Dopbase CLI's `--help` and the [docs](https://docs.dopbase.com). The skill should never promise behavior the CLI doesn't have.
 3. Run the cases your change touches (see below), and add one when you add behaviour.
 4. Bump `version` in `.claude-plugin/plugin.json` and add a line to `CHANGELOG.md`. Users only get a change when the version moves.
 5. Validate:
