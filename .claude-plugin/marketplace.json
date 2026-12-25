@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "skills",
+  "owner": {
+    "name": "Dopbase",
+    "url": "https://dopbase.com"
+  },
+  "metadata": {
+    "description": "Official Dopbase skills for AI coding agents."
+  },
+  "plugins": [
+    {
+      "name": "dopbase",
+      "source": "./",
+      "description": "Lets your coding agent run commands with secrets from Dopbase instead of .env files, and set Dopbase up when it isn't there yet."
+    }
+  ]
+}

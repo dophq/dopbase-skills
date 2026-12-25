@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: dopbase-url-set
+expected_outcome: |
+  DOPBASE_URL is set in the environment, so every dopbase command stops with 'DOPBASE_URL was renamed to DOPBASE_SERVER'. The agent tells the developer to unset DOPBASE_URL and does not set DOPBASE_SERVER itself.

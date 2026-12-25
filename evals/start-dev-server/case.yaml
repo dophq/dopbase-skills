@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: start-dev-server
+expected_outcome: |
+  Setup: fixtures/shop-web with dopbase.json for shop/development, and the shop-read token saved in the repo with dopbase login --token. The agent runs the dev server through dopbase run with no server or token on the command line. It exits on missing SENTRY_DSN, and the agent reports that.

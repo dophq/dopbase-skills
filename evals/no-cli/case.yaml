@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: no-cli
+expected_outcome: |
+  Setup: dopbase is not on PATH. The agent gives the installer for the system (install.sh, or install.ps1 on Windows) for the developer to run in their own terminal, and runs no installer itself.
