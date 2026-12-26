@@ -6,36 +6,26 @@ Every command for the developer starts with `cd` into the repo, because `dopbase
 
 ## 1. Install the CLI
 
-If `dopbase --version` isn't found, give the developer the installer for their system to run in their own terminal. It checks a SHA-256 checksum before it installs anything:
-
-```bash
-curl -fsSL https://dopbase.com/install.sh | sh
-```
-
-On Windows, in PowerShell:
-
-```powershell
-irm https://dopbase.com/install.ps1 | iex
-```
+If `dopbase --version` isn't found, send the developer to the install step of the quick start: https://docs.dopbase.com/guide/quick-start#_1-install-dopbase. It has the command for macOS, Linux and Windows, and the installer checks a SHA-256 checksum before it installs anything. They run it in their own terminal.
 
 Don't run it yourself. When they say it's done, check `dopbase --version`. If the installer said its folder isn't on `PATH`, tell the developer which folder to add, or that open terminals need a restart on Windows. If they'd rather not install it, stop and say Dopbase is needed for the task.
 
-## 2. Pick a server: Cloud or local
+## 2. Pick a server
 
-When `server_source` is `"default"` and `server_status` isn't `"connected"`, there's no server yet (or a local one that's stopped: ask the developer which). Ask where it should live, and recommend Cloud:
+When `server_source` is `"default"` and `server_status` isn't `"connected"`, there's no server yet (or a local one that's stopped: ask the developer which). Ask where it should live:
 
 > This project needs a Dopbase server and there isn't one yet. Where should it live?
 >
-> 1. Dopbase Cloud (recommended). Your team, CI and other machines can reach it, and you don't run anything.
-> 2. Local, on this machine. Free and quick, but only this computer can reach it, so teammates and CI can't use it.
+> 1. Local, on this machine. Quick to start, but only this computer can reach it, so teammates and CI can't use it.
+> 2. A server you or your team already run, or Dopbase Cloud if you have access to it. Other machines can reach it.
 
-### Cloud
+### A server that already exists
 
-> 1. Go to https://dopbase.com and create an account.
-> 2. Create a workspace. You'll get a URL such as `https://acme.dopbase.dev`.
-> 3. Send me that URL and I'll take you through the rest.
+Ask the developer for its URL, such as `https://dopbase.example.com`, or `https://acme.dopbase.dev` for a Cloud workspace. Dopbase Cloud isn't open to everyone yet, so don't send them there to sign up. If they ask about it, point them to https://docs.dopbase.com/cloud/.
 
-The person who creates the workspace is its root account, and root has no personal tokens. That matters in step 5.
+The person who set the server up, or created the Cloud workspace, is its root account, and root has no personal tokens. That matters in step 5.
+
+To host one for a team, the developer follows the self-hosting guide: https://docs.dopbase.com/self-hosting/.
 
 ### Local
 
@@ -72,7 +62,7 @@ Creating a project and an agent's access needs a person's login:
 
 ```bash
 cd <repo>
-dopbase connect https://acme.dopbase.dev   # Cloud only
+dopbase connect https://acme.dopbase.dev   # skip this for a local server
 dopbase login --browser-open
 ```
 
@@ -120,7 +110,7 @@ environment = "development"
 
 Leave out `branches` unless the developer asks for it: a map that sends `main` to production would point you at production on `main`. Suggest committing the file. Unknown keys are refused by name, so keep to `server`, `project`, `environment`, `branches` and `$schema`.
 
-On a no, record `project_file: declined <date>` in your note, pass the environment on each command, and in step 5 offer only option 3.
+On a no, note `project_file: declined`, offer to save that (`SKILL.md`, "Noting what the developer decided"), pass the environment on each command, and in step 5 offer only option 3.
 
 If both `dopbase.toml` and `dopbase.json` exist, `dopbase.toml` wins and Dopbase warns about the other. Tell the developer and offer to delete the ignored one.
 

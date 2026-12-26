@@ -1,0 +1,14 @@
+{
+  "name": "dopbase",
+  "displayName": "Dopbase Secrets Manager",
+  "version": "0.2.0",
+  "description": "Run code with API keys and environment variables from Dopbase, a self-hosted secrets manager, so your coding agent doesn't need .env files.",
+  "author": {
+    "name": "Dopbase",
+    "url": "https://dopbase.com"
+  },
+  "homepage": "https://dopbase.com",
+  "repository": "https://github.com/dophq/dopbase-skills",
+  "license": "Apache-2.0",
+  "keywords": ["dopbase", "secrets-manager", "secrets-management", "secrets", "api-keys", "environment-variables", "env", "dotenv", "self-hosted"]
+}

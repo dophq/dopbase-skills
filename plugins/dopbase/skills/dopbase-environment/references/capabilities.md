@@ -19,7 +19,7 @@ Dopbase is one binary: a server that keeps secrets encrypted per project and env
 | Have the server make a random value it never prints, or rotate it | `secret set [env] KEY --generate[=FORMAT[:BYTES]]` (Base62, hex, Base64, Base64URL) | You with Write |
 | See a secret's versions and restore an older one | `dopbase secret history`, `secret rollback KEY N` | History: you. Rollback: you with Write, after asking |
 | Delete a secret | `dopbase secret delete [env] KEY` | You with Write, after asking |
-| Secret references such as `${DB_PASS}` inside another value | on when the server sets `DOPBASE_SECRET_REFERENCES=true` | Server setting |
+| References to one secret inside another secret's value | on when the server sets `DOPBASE_SECRET_REFERENCES=true` | Server setting |
 | File secrets (a `.p8` or `.pem` stored as a file) | Admin UI, or `secret set --file` | You with Write |
 
 ## Projects and environments

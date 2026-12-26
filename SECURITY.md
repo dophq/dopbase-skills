@@ -12,7 +12,7 @@ Use GitHub private vulnerability reporting:
 
 Don't open a public issue or pull request for an undisclosed problem, and don't include live credentials or secrets from a system you don't own.
 
-Useful reports name the skill version (from `.claude-plugin/plugin.json`), the agent and model, the Dopbase CLI version, what you asked, and what the agent did, with secrets removed.
+Useful reports name the skill version (from `plugins/dopbase/.claude-plugin/plugin.json`), the agent and model, the Dopbase CLI version, what you asked, and what the agent did, with secrets removed.
 
 A vulnerability in Dopbase itself goes to the [Dopbase repository](https://github.com/dophq/dopbase/security).
 

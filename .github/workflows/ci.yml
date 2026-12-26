@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # release.yml runs this job and publishes the ZIP it uploads.
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLAUDE_CODE_VERSION: 2.1.358
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Lint the shell scripts
+        run: shellcheck scripts/*.sh evals/harness/*.sh
+
+      - name: Validate the marketplace and the plugin
+        # The `claude` command needs the package's install script. cli-wrapper.cjs
+        # starts the same binary without it.
+        run: |
+          npm install --global --ignore-scripts "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+          claude="$(npm root --global)/@anthropic-ai/claude-code/cli-wrapper.cjs"
+          node "$claude" plugin validate --strict .
+          node "$claude" plugin validate --strict plugins/dopbase
+
+      - name: Build the ZIP
+        id: build
+        run: |
+          zip=$(scripts/build-openai-zip.sh)
+          echo "zip=$zip" >> "$GITHUB_OUTPUT"
+
+      - name: Check the plugin folder and the ZIP
+        env:
+          ZIP: ${{ steps.build.outputs.zip }}
+        run: python3 scripts/check-package.py "$ZIP"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openai-zip
+          path: ${{ steps.build.outputs.zip }}
+          if-no-files-found: error

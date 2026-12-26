@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dopbase",
+  "version": "0.0.0",
+  "description": "Run code with API keys and environment variables from Dopbase, a self-hosted secrets manager, so your coding agent doesn't need .env files.",
+  "author": {
+    "name": "Dopbase",
+    "url": "https://dopbase.com"
+  },
+  "homepage": "https://dopbase.com",
+  "repository": "https://github.com/dophq/dopbase-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "dopbase",
+    "secrets-manager",
+    "secrets-management",
+    "secrets",
+    "api-keys",
+    "environment-variables",
+    "env",
+    "dotenv",
+    "self-hosted"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Dopbase Secrets Manager",
+        "shortDescription": "Run code with Dopbase secrets",
+        "longDescription": "Dopbase is a self-hosted secrets manager for developers. In a repo that uses it, the agent runs your dev server, tests and scripts through the dopbase CLI, so API keys and environment variables reach the process without a .env file. It finds missing variables by name, adds secrets when its token allows it, and asks before it touches production or works under your own login. It can also help you set Dopbase up.\n\nIt needs the dopbase CLI 0.2.4 or newer and a Dopbase server, and it runs on your computer, so it doesn't work in web or mobile chats. The skill tells the agent never to ask for a password, token or key in the chat and never to print a secret value.",
+        "developerName": "Dopbase",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "websiteURL": "https://dopbase.com",
+        "supportURL": "https://github.com/dophq/dopbase-skills/issues",
+        "privacyPolicyURL": "https://dopbase.com/privacy",
+        "termsOfServiceURL": "https://dopbase.com/terms",
+        "defaultPrompt": [
+          "Start the dev server with the secrets from Dopbase.",
+          "Which variables does this app need that Dopbase doesn't have?",
+          "Set up Dopbase for this repo."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

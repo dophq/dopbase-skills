@@ -2,3 +2,5 @@
 evals/.work/
 .DS_Store
 evals/results/
+# Built by scripts/build-openai-zip.sh
+dist/

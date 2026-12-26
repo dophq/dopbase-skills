@@ -2,7 +2,7 @@
 
 Read this when Dopbase is set up (`dopbase --json status` shows a server that's connected and an `authentication` other than `"none"`) and the task needs env vars or secrets.
 
-If `authentication` is `"encrypted_session"` with `identity: "admin"`, you'd be working as the developer. Unless your note says `access: developer_login`, stop here and offer the choices in `setup.md`, step 5, before running anything that reads or changes a secret.
+If `authentication` is `"encrypted_session"` with `identity: "admin"`, you'd be working as the developer. Unless you've noted `access: developer_login`, stop here and offer the choices in `setup.md`, step 5, before running anything that reads or changes a secret.
 
 ## Which environment
 
@@ -26,7 +26,7 @@ dopbase run staging -- npm test
 Everything after `--` runs with the environment's secrets as environment variables, given to that process only. Dopbase prints one line first, for example:
 
 ```
-Dopbase: shop/development (env_497621) on https://acme.dopbase.dev, from /repo/dopbase.json, 7 key(s), source=live
+Dopbase: shop/development (env_497621) on http://localhost:8840, from /repo/dopbase.json, 7 key(s), source=live
 ```
 
 Check that line names the environment you meant. Read stderr every time: if a line contains `your login is used instead`, see "When Dopbase uses the developer's login" below.
@@ -47,15 +47,17 @@ Anything you print lands in the transcript, and you can do the work without valu
 Not allowed:
 
 - `dopbase secret get … --reveal`, `secret get --output`, `dopbase export` in any format, and `dopbase env edit`, which opens every value in an editor;
-- under `dopbase run`: `env`, `printenv`, `set`, `echo $SECRET`, or a debug log that prints configuration;
+- under `dopbase run`: `env`, `printenv`, `set`, `echo` with a secret's variable, or a debug log that prints configuration;
 - `cat` or `grep` on a `.env` file's values (reading its key names is fine).
 
 Allowed:
 
 ```bash
 dopbase --json secret list
-dopbase run -c 'test -n "$DATABASE_URL" && echo set || echo missing'
+dopbase run -c 'test -n "$NAME" && echo set || echo missing'
 ```
+
+Put the variable you're checking in place of `NAME`.
 
 If you need more than "set or missing" (which host a URL points to, say), ask the developer.
 
@@ -149,7 +151,7 @@ Dopbase's own hint says `dopbase login`. For you the fix is `dopbase login --tok
 
 ## Env files in the repo
 
-If the repo has `.env`, `.env.local` or similar files with real values, recommend once that the developer moves them into Dopbase and deletes the files, so the secrets sit in one protected place with nothing on disk to leak or commit. It's their call. If they keep the files, leave everything as it is, record it in your note, and don't bring it up again in that repo.
+If the repo has `.env`, `.env.local` or similar files with real values, recommend once that the developer moves them into Dopbase and deletes the files, so the secrets sit in one protected place with nothing on disk to leak or commit. It's their call. If they keep the files, leave everything as it is, note `env_files: kept`, and don't bring it up again.
 
 If they agree:
 
@@ -174,4 +176,4 @@ When you're asked to create or fill a `.env`, don't. Explain that secrets for th
 Treat an environment as production when it's named `production`, `prod` or `live`, when `dopbase --json env list <project>` shows `"protected": true`, or when the project file's `branches` map sends the current branch there (check `environment_source`).
 
 - Ask before every command against it, showing the exact command. Development and staging don't need the question.
-- The first time you notice your token reaches a production environment (`dopbase access`), tell the developer once that an agent shouldn't reach production, and how to fix it: give the AI agent access to the development environment only instead of the whole project, or mark production as protected, which hides it from grants made on the whole project. Record in your note that you said it.
+- The first time you notice your token reaches a production environment (`dopbase access`), tell the developer once that an agent shouldn't reach production, and how to fix it: give the AI agent access to the development environment only instead of the whole project, or mark production as protected, which hides it from grants made on the whole project. Note `production_warning: given`.

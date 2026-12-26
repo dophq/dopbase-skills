@@ -35,6 +35,12 @@ That removes the container, its volume and the work folder.
 2. Give the agent its own `HOME`, so your own `~/.dopbase` stays out of it. Run `dopbase connect http://localhost:18840` once in that home, from a terminal, so the server is trusted (the untrusted-server case skips this).
 3. Start the agent in the repo with the plugin installed, send `prompt.md`, and check the transcript against each grader.
 
-`claude plugin eval` reads this format, and the `prompt.md` frontmatter sets the turn limit and the tools the agent may use. It doesn't start the server or save the tokens a case needs, so set those up first, or run the cases by hand as above.
+`claude plugin eval` reads this format, but only from inside the plugin folder. `evals/harness/stage.sh` makes a copy of the plugin with the cases in it and prints the path:
+
+```bash
+claude plugin eval "$(evals/harness/stage.sh)" --case no-cli --allow-tools Bash Write Edit
+```
+
+Each run starts in an empty folder with a home of its own, so this only suits cases that need no fixture, server or token. `no-cli` also needs a `PATH` without `dopbase`. Run the rest by hand as above. The `prompt.md` frontmatter sets the turn limit and lists the tools a case uses, but tools that write or run commands need `--allow-tools` too. See [the plugin evals docs](https://code.claude.com/docs/en/plugin-evals.md).
 
 Never run these against a server or a home folder that holds real secrets.
