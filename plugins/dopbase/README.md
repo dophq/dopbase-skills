@@ -1,6 +1,6 @@
-# Dopbase
+# Dopbase Secrets Manager
 
-Lets your coding agent run commands with secrets from [Dopbase](https://dopbase.com), a secrets manager, instead of `.env` files.
+Run your dev server, tests and scripts with API keys and environment variables from [Dopbase](https://dopbase.com), an open source, self-hosted secrets manager, instead of `.env` files. Works in Claude Code and Codex.
 
 In a repo that uses Dopbase, the agent:
 
@@ -32,6 +32,12 @@ The CLI talks to the Dopbase server your project or your login names. The one ex
 Instructions can't enforce a limit. The token you give the agent does that, so give it Read on one development environment.
 
 With your permission, the agent can save a short note per repo about choices you made, such as "keep the .env file". The note holds no secrets.
+
+## Learn more
+
+- [Dopbase, a secrets manager for AI coding agents](https://dopbase.com/ai-agents)
+- [Can AI coding agents read your .env file?](https://dopbase.com/blog/coding-agent-can-read-env)
+- [Use Dopbase from a coding agent](https://docs.dopbase.com/guide/coding-agents)
 
 ## Help
 

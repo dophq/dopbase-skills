@@ -12,7 +12,7 @@
     {
       "name": "dopbase",
       "source": "./plugins/dopbase",
-      "description": "Lets your coding agent run commands with secrets from Dopbase instead of .env files, and set Dopbase up when it isn't there yet."
+      "description": "Run code with API keys and environment variables from Dopbase, a self-hosted secrets manager, so your coding agent doesn't need .env files."
     }
   ]
 }

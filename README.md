@@ -1,6 +1,6 @@
-# Dopbase skills
+# Dopbase skills for Claude Code and Codex
 
-Skills that teach AI coding agents to use [Dopbase](https://dopbase.com), a secrets manager that replaces `.env` files.
+Skills that teach AI coding agents to get API keys and environment variables from [Dopbase](https://dopbase.com), an open source, self-hosted secrets manager, instead of `.env` files.
 
 With the `dopbase-environment` skill, your agent:
 
@@ -65,6 +65,12 @@ The skill walks you through this. A few things to know:
 - The skill only gives the agent instructions. What actually limits it is the token's scope, and a Read token can reveal any value it reaches.
 - A token saved for a folder falls back to your own login when it's refused or not allowed to do something, and Dopbase prints a warning. The skill stops at that warning and checks its level before every change. If you want no fallback at all, export the token as `DOPBASE_TOKEN` instead, which never falls back.
 - Windows commands in the skill haven't been tested yet.
+
+## Learn more
+
+- [Dopbase, a secrets manager for AI coding agents](https://dopbase.com/ai-agents)
+- [Can AI coding agents read your .env file?](https://dopbase.com/blog/coding-agent-can-read-env)
+- [Use Dopbase from a coding agent](https://docs.dopbase.com/guide/coding-agents)
 
 ## Repository layout
 

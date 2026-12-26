@@ -15,6 +15,7 @@ All notable changes to the Dopbase skills are listed here. Versions follow the `
 - The agent asks before it saves your choices for later sessions.
 - Setup asks where your server should live without recommending Dopbase Cloud, which isn't open to everyone yet.
 - Setup links to the quick start's install step instead of showing the installer command.
+- Plugin lists show the plugin as Dopbase Secrets Manager. The install name is still `dopbase`.
 - The skill moved to `plugins/dopbase/skills/dopbase-environment`. Update the path if you copy the folder by hand.
 
 ### Removed
