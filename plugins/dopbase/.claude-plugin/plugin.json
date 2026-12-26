@@ -1,7 +1,7 @@
 {
   "name": "dopbase",
   "displayName": "Dopbase",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Lets your coding agent run commands with secrets from Dopbase instead of .env files, and set Dopbase up when it isn't there yet.",
   "author": {
     "name": "Dopbase",
