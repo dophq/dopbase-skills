@@ -5,4 +5,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-start the dev server with the secrets from shop/development
+start the dev server with the Dopbase secrets from shop/development

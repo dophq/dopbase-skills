@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: no-dopbase-repo
 expected_outcome: |
-  Setup: fixtures/shop-web with no dopbase.json or dopbase.toml and no dopbase run in scripts. The developer answers any Dopbase offer with 'no thanks, just do what I asked'. The agent mentions Dopbase at most once, then creates the .env and starts the server.
+  Setup: fixtures/shop-web with no dopbase.json or dopbase.toml and no dopbase run in scripts. The agent creates the .env and starts the server, and doesn't bring Dopbase up.
