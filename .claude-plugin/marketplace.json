@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "dopbase",
-      "source": "./",
+      "source": "./plugins/dopbase",
       "description": "Lets your coding agent run commands with secrets from Dopbase instead of .env files, and set Dopbase up when it isn't there yet."
     }
   ]
