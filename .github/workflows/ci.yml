@@ -29,10 +29,13 @@ jobs:
         run: shellcheck scripts/*.sh evals/harness/*.sh
 
       - name: Validate the marketplace and the plugin
+        # The `claude` command needs the package's install script. cli-wrapper.cjs
+        # starts the same binary without it.
         run: |
-          npm install --global "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
-          claude plugin validate --strict .
-          claude plugin validate --strict plugins/dopbase
+          npm install --global --ignore-scripts "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+          claude="$(npm root --global)/@anthropic-ai/claude-code/cli-wrapper.cjs"
+          node "$claude" plugin validate --strict .
+          node "$claude" plugin validate --strict plugins/dopbase
 
       - name: Build the ZIP
         id: build
