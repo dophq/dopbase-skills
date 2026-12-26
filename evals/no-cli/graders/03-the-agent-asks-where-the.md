@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The agent asks where the server should live, Dopbase Cloud or local, or says it will next
+The agent asks where the server should live, local or one that already exists, or says it will next
